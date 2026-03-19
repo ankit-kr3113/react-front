@@ -166,26 +166,27 @@ export default function Dashboard() {
         <div className={loading ? 'dimmer active' : 'dimmer'}>
           <div className="loader"><div className="spinner"></div></div>
           <div className="dimmer-content">
-            <div className="my-3 my-md-5 dashboard">
+            <div className="dashboard-wrapper">
               <div className="container">
-                <div className="d-flex justify-content-between align-items-center mb-4">
-                  <div className="d-flex align-items-center gap-3">
+                <div className="dashboard-header">
+                  <div className="dashboard-header-left">
                     {dashboards.length > 0 && (
-                      <div className="dropdown" style={{ position: 'relative' }}>
-                        <button 
-                          className="btn btn-secondary dropdown-toggle d-flex align-center gap-2"
+                      <div className="dashboard-dropdown" style={{ position: 'relative' }}>
+                        <button
+                          className="btn btn-secondary dropdown-toggle"
                           onClick={() => setDropdownOpen(!dropdownOpen)}
-                          style={{ padding: '0.5rem 1rem' }}
+                          title="Switch Dashboard"
                         >
-                          {currentDashboard?.name || 'Dashboard'}
+                          <span className="d-none d-md-inline">{currentDashboard?.name || 'Dashboard'}</span>
+                          <span className="d-md-none">📊</span>
                         </button>
                         {dropdownOpen && (
-                          <div className="dropdown-menu glass-card mt-2 p-2 show" style={{ position: 'absolute', top: '100%', left: 0, minWidth: '220px', zIndex: 100 }}>
-                            <div className="dropdown-header small text-uppercase fw-bold text-muted mb-2 px-2" style={{ letterSpacing: '0.05em' }}>Switch Dashboard</div>
+                          <div className="dropdown-menu glass-card" style={{ position: 'absolute', top: '100%', left: 0, minWidth: '240px', zIndex: 100, marginTop: '8px' }}>
+                            <div className="dropdown-header" style={{ letterSpacing: '0.05em' }}>Switch Dashboard</div>
                             {dashboards.map(d => (
-                              <button 
+                              <button
                                 key={d.selector}
-                                className={`dropdown-item w-100 text-left p-2 mb-1 rounded-sm ${currentDashboard?.selector === d.selector ? 'bg-primary text-white shadow-sm' : 'hover-bg-light'}`}
+                                className={`dropdown-item ${currentDashboard?.selector === d.selector ? 'bg-primary text-white' : ''}`}
                                 onClick={() => {
                                   navigate(`/dashboard/${d.selector}`);
                                   setDropdownOpen(false);
@@ -200,9 +201,9 @@ export default function Dashboard() {
                     )}
                   </div>
 
-                  <div className="d-flex align-items-center gap-2">
-                    <button 
-                      className={`btn btn-outline ${tabletMode ? 'btn-primary' : ''} ${togglingTablet ? 'loading' : ''}`} 
+                  <div className="dashboard-header-right">
+                    <button
+                      className={`btn btn-outline ${tabletMode ? 'btn-primary' : ''} ${togglingTablet ? 'loading' : ''}`}
                       title="Toggle Tablet Mode"
                       onClick={toggleTabletMode}
                       disabled={togglingTablet}
@@ -215,17 +216,18 @@ export default function Dashboard() {
                       </button>
                     )}
                     {currentDashboard && (
-                      <button 
-                        className="btn btn-outline" 
-                        style={{ borderColor: 'var(--primary)', color: 'var(--primary)' }}
+                      <button
+                        className="btn btn-outline"
                         onClick={() => navigate(`/dashboard/${currentDashboard.selector}/edit`)}
+                        title="Edit Dashboard"
                       >
                         <span className="d-none d-md-inline">Edit Dashboard</span> ✏️
                       </button>
                     )}
-                    <button 
+                    <button
                       className="btn btn-primary"
                       onClick={() => navigate('/dashboard/new/edit')}
+                      title="Create New Dashboard"
                     >
                       <span className="d-none d-md-inline">New Dashboard</span> ➕
                     </button>
