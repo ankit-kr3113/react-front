@@ -1,0 +1,35 @@
+{
+  "name": "home-automation-react",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "apexcharts": "^5.10.4",
+    "axios": "^1.6.8",
+    "classnames": "^2.5.1",
+    "date-fns": "^4.1.0",
+    "dayjs": "^1.11.20",
+    "get-value": "^4.0.1",
+    "immutability-helper": "^3.1.1",
+    "leaflet": "^1.9.4",
+    "react": "^18.3.1",
+    "react-apexcharts": "^2.1.0",
+    "react-big-calendar": "^1.19.4",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^6.23.1",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.3.1"
+  }
+}

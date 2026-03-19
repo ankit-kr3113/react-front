@@ -1,0 +1,13 @@
+[
+  {
+    "key": "mqtt",
+    "img": "/assets/integrations/cover/mqtt.jpg",
+    "whiteBackground": true
+  },
+  {
+    "key": "matter",
+    "link": "matter",
+    "img": "/assets/integrations/cover/matter.jpg",
+    "invertInDarkMode": true
+  }
+]
