@@ -113,21 +113,21 @@ export default function DeviceControlBox({ box }) {
 
 function DeviceFeatureRow({ feature }) {
   const isBinary = (feature.type === 'binary' && !feature.read_only);
-  
+
   return (
-    <div className="device-feature-row d-flex justify-content-between align-items-center py-2 border-bottom">
-      <div className="d-flex flex-column">
+    <div className="device-feature-row">
+      <div className="device-feature-content">
         <div className="feature-name">{feature.custom_label || feature.name}</div>
-        <div className="text-muted" style={{ fontSize: '0.75rem' }}>{feature.device?.name}</div>
+        <div className="device-name">{feature.device?.name}</div>
       </div>
-      
-      <div className="d-flex align-center">
+
+      <div className="feature-control">
         {feature.read_only ? (
           <SensorFeature feature={feature} />
         ) : isBinary ? (
           <BinaryFeature feature={feature} />
         ) : (
-          <div className="text-muted" style={{ fontSize: '0.8rem' }}>{feature.last_value}</div>
+          <div className="feature-value">{feature.last_value}</div>
         )}
       </div>
     </div>
